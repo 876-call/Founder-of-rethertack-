@@ -1,0 +1,116 @@
+.research-grid,
+.cv-grid,
+.company-grid,
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.research-card,
+.cv-card,
+.company-card,
+.auth-panel,
+.admin-panel {
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(24, 33, 45, 0.92), rgba(18, 24, 33, 0.96));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+  padding: 24px;
+}
+
+.research-card h3,
+.cv-card h3,
+.company-card h3,
+.admin-panel h3,
+.auth-panel h3 {
+  margin: 12px 0 8px;
+  font-family: var(--font-display);
+}
+
+.research-card p,
+.cv-card p,
+.company-card p,
+.admin-panel p,
+.auth-panel p {
+  color: var(--color-text-secondary);
+  font-size: 0.86rem;
+}
+
+.status-line {
+  color: var(--color-gold);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.auth-section {
+  margin-top: 110px;
+  border-block: 1px solid var(--color-border);
+  background: linear-gradient(125deg, rgba(13, 17, 24, 0.96), rgba(18, 33, 45, 0.88));
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 16px;
+}
+
+.admin-panel {
+  display: none;
+}
+
+.admin-panel.is-active {
+  display: block;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-form label,
+.admin-form input,
+.admin-form textarea,
+.admin-form select {
+  width: 100%;
+}
+
+.admin-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.admin-form input,
+.admin-form textarea,
+.admin-form select {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text);
+  background: #0d1118;
+  padding: 12px;
+  outline: none;
+}
+
+.admin-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.admin-form .span-2 {
+  grid-column: 1 / -1;
+}
+
+.login-result {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+}

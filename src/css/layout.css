@@ -1,0 +1,27 @@
+.section-wrap {
+  width: min(1220px, calc(100% - 56px));
+  margin-inline: auto;
+}
+
+.content-section {
+  position: relative;
+  padding-block: clamp(76px, 9vw, 110px);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 35px;
+  margin-bottom: 42px;
+}
+
+@media (max-width: 700px) {
+  .section-wrap {
+    width: calc(100% - 34px);
+  }
+
+  .section-heading {
+    display: block;
+  }
+}

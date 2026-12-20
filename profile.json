@@ -1,0 +1,593 @@
+{
+  "identity": {
+    "name": "MD Eyasin",
+    "localName": "ইয়াসিন",
+    "headline": "Founder & Owner of Rethertack | AI Systems Builder | Technology Entrepreneur",
+    "tagline": "Building useful technology. Connecting ideas into systems.",
+    "bio": "MD Eyasin is an independent technology builder from Gazipur, Bangladesh. His interests include AI systems, software architecture, scalable SaaS, backend infrastructure, Linux, automation, digital business, electronics and IoT. His focus is on turning ambitious ideas into practical experiments, useful products and sustainable technology ventures.",
+    "location": "Gazipur, Bangladesh",
+    "nationality": "Bangladeshi",
+    "languages": [
+      "Bengali",
+      "English"
+    ],
+    "status": "Building · Learning · Exploring",
+    "avatar": "media/images/md-eyasin-profile.png",
+    "companyLogo": "",
+    "company": "Rethertack",
+    "website": "https://rethertack.github.io/Identity/"
+  },
+  "contact": {
+    "email": "mdeyasin855927@gmail.com",
+    "phone": "+8801979767578",
+    "whatsapp": "8801979767578",
+    "location": "Gazipur, Bangladesh",
+    "opportunities": [
+      "Technology and software collaboration",
+      "AI and SaaS product development",
+      "Business partnerships",
+      "Open-source and research projects",
+      "International collaboration"
+    ]
+  },
+  "socials": [
+    {
+      "name": "GitHub · Rethertack",
+      "group": "Developer",
+      "handle": "@rethertack",
+      "url": "https://github.com/rethertack",
+      "description": "Company and technology initiative account"
+    },
+    {
+      "name": "GitHub · mff55951-oss",
+      "group": "Developer",
+      "handle": "@mff55951-oss",
+      "url": "https://github.com/mff55951-oss",
+      "description": "Developer profile"
+    },
+    {
+      "name": "GitHub · Python-boop-max",
+      "group": "Developer",
+      "handle": "@Python-boop-max",
+      "url": "https://github.com/Python-boop-max",
+      "description": "Developer profile"
+    },
+    {
+      "name": "Instagram",
+      "group": "Personal",
+      "handle": "@mdeyasin3666",
+      "url": "https://www.instagram.com/mdeyasin3666/",
+      "description": "Personal Instagram"
+    },
+    {
+      "name": "Facebook",
+      "group": "Personal",
+      "handle": "MD Eyasin",
+      "url": "https://www.facebook.com/md.eyasin.900400",
+      "description": "Personal Facebook"
+    },
+    {
+      "name": "Instagram · Rethertack",
+      "group": "Company",
+      "handle": "@rethertackbd",
+      "url": "https://www.instagram.com/rethertackbd/",
+      "description": "Company Instagram"
+    },
+    {
+      "name": "Facebook · Rethertack",
+      "group": "Company",
+      "handle": "Rethertack",
+      "url": "https://www.facebook.com/share/1CaaNMuXWw/",
+      "description": "Company Facebook"
+    },
+    {
+      "name": "Discord",
+      "group": "Community",
+      "handle": "mdeyasin0718_44395",
+      "url": "",
+      "description": "Username; public profile URL not verified"
+    },
+    {
+      "name": "Epic Games",
+      "group": "Community",
+      "handle": "mdeyasin0718_44395 · StaticAce7093",
+      "url": "",
+      "description": "Account username and display name"
+    },
+    {
+      "name": "Roblox",
+      "group": "Community",
+      "handle": "Md_eyasin",
+      "url": "",
+      "description": "Gaming username"
+    },
+    {
+      "name": "Steam",
+      "group": "Community",
+      "handle": "mdeyasin855927",
+      "url": "",
+      "description": "Gaming username"
+    },
+    {
+      "name": "Twitch",
+      "group": "Community",
+      "handle": "mdeyasin855927",
+      "url": "",
+      "description": "Username; public profile URL not verified"
+    },
+    {
+      "name": "YouTube",
+      "group": "Community",
+      "handle": "victory vibes ai",
+      "url": "",
+      "description": "Channel name; public URL not verified"
+    },
+    {
+      "name": "Spotify",
+      "group": "Community",
+      "handle": "Mde",
+      "url": "",
+      "description": "Display name; public URL not verified"
+    }
+  ],
+  "about": [
+    {
+      "number": "01",
+      "title": "System-level thinking",
+      "text": "Understanding how interfaces, APIs, databases, infrastructure, security and performance work together."
+    },
+    {
+      "number": "02",
+      "title": "Hands-on experimentation",
+      "text": "Learning by configuring real systems, testing tools and turning concepts into practical prototypes."
+    },
+    {
+      "number": "03",
+      "title": "Entrepreneurial direction",
+      "text": "Building useful, maintainable products and sustainable technology ventures under Rethertack."
+    }
+  ],
+  "focus": [
+    {
+      "title": "AI & Automation",
+      "detail": "LLMs · AI agents · API integration",
+      "description": "Exploring local and hosted models and AI-assisted workflows."
+    },
+    {
+      "title": "Software Architecture",
+      "detail": "Backend · Databases · APIs",
+      "description": "Designing modular applications, authentication flows and maintainable services."
+    },
+    {
+      "title": "Linux & Infrastructure",
+      "detail": "Debian · Docker · Self-hosting",
+      "description": "Building personal infrastructure, private networking and local services."
+    },
+    {
+      "title": "Web Product Development",
+      "detail": "HTML · CSS · JavaScript · Firebase",
+      "description": "Creating responsive interfaces, prototypes and product experiences."
+    },
+    {
+      "title": "Electronics & IoT",
+      "detail": "ESP32 · Wi-Fi · Prototyping",
+      "description": "Exploring embedded systems and practical electronics."
+    }
+  ],
+  "technologies": {
+    "worked": [
+      "Debian Linux",
+      "Linux Server Administration",
+      "Docker",
+      "Docker Compose",
+      "CasaOS",
+      "Tailscale",
+      "AdGuard Home",
+      "Open WebUI",
+      "Ollama",
+      "GitHub",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Tailwind CSS",
+      "Firebase Authentication",
+      "Firebase Firestore",
+      "Google Apps Script",
+      "OpenRouter API",
+      "DeepSeek API"
+    ],
+    "learning": [
+      "AI Systems & Local LLMs",
+      "AI Agent Architecture",
+      "SaaS Development",
+      "API Platform Development",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Backend Development",
+      "Database Architecture",
+      "Cloud Infrastructure",
+      "Automation Systems",
+      "ESP32 & IoT",
+      "Application Security",
+      "Performance Optimization",
+      "Software Architecture"
+    ]
+  },
+  "projects": [
+    {
+      "name": "Rethertack",
+      "category": "Technology venture",
+      "status": "Active initiative",
+      "stage": "active",
+      "developmentStage": "Development",
+      "role": "Founder & Owner",
+      "description": "A technology initiative focused on software products, AI-powered solutions and digital infrastructure.",
+      "details": "Umbrella technology initiative for experiments and product ideas across AI, software and infrastructure. It is an active initiative, not a claim that every planned product has launched.",
+      "stack": [
+        "Technology strategy",
+        "AI products",
+        "Software",
+        "Infrastructure"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "https://github.com/rethertack",
+      "documentation": "",
+      "roadmap": [
+        "Validate product priorities",
+        "Ship focused first versions",
+        "Build sustainable partnerships"
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "name": "Hacker Workflow AI",
+      "category": "AI productivity platform",
+      "status": "In development / experimental",
+      "stage": "building",
+      "developmentStage": "Development",
+      "role": "Founder / Project Developer",
+      "description": "An AI-assisted web platform focused on intelligent workflows and productivity.",
+      "details": "A web platform experiment using a lightweight frontend, Firebase services and model API integration. Current direction emphasizes a focused first version.",
+      "stack": [
+        "HTML",
+        "Tailwind CSS",
+        "Firebase Auth",
+        "Firestore",
+        "Google Apps Script",
+        "OpenRouter",
+        "DeepSeek"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "",
+      "documentation": "",
+      "roadmap": [
+        "Confirm core user workflow",
+        "Validate model integration",
+        "Test first usable release"
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "name": "Nexus Pro",
+      "category": "Technology ecosystem",
+      "status": "Concept / planning",
+      "stage": "concept",
+      "developmentStage": "Planning",
+      "role": "Project Founder",
+      "description": "A planned connected technology and AI ecosystem.",
+      "details": "An ecosystem concept for bringing related digital tools and services together. It remains in planning.",
+      "stack": [
+        "Product architecture",
+        "AI concepts"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "",
+      "documentation": "",
+      "roadmap": [
+        "Define target users",
+        "Validate scope",
+        "Decide whether to prototype"
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "name": "Nexus Universe AI",
+      "category": "AI ecosystem",
+      "status": "Concept / planning",
+      "stage": "concept",
+      "developmentStage": "Planning",
+      "role": "Project Founder",
+      "description": "An envisioned AI-centered ecosystem with multiple intelligent capabilities.",
+      "details": "A long-term concept for connected AI experiences and services. Scope requires validation before implementation.",
+      "stack": [
+        "AI systems",
+        "Product planning"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "",
+      "documentation": "",
+      "roadmap": [
+        "Define product boundaries",
+        "Research feasibility"
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "name": "Poor AI",
+      "category": "AI product initiative",
+      "status": "Concept / status to be verified",
+      "stage": "concept",
+      "developmentStage": "Research",
+      "role": "Project Founder",
+      "description": "An experimental AI product initiative.",
+      "details": "An AI-focused idea. Public product scope and release status are not confirmed.",
+      "stack": [
+        "AI product exploration"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "",
+      "documentation": "",
+      "roadmap": [
+        "Verify scope and current status"
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "name": "GSCA AI Pro / Help Chat",
+      "category": "AI support system",
+      "status": "Planning / status to be verified",
+      "stage": "concept",
+      "developmentStage": "Planning",
+      "role": "Project Developer",
+      "description": "An AI-powered assistance and conversational support concept.",
+      "details": "A planned conversational support experience. Implementation scope and public availability require confirmation.",
+      "stack": [
+        "Conversational AI",
+        "Support workflows"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "",
+      "documentation": "",
+      "roadmap": [
+        "Confirm requirements",
+        "Prototype support flow"
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "name": "Personal AI Project Builder",
+      "category": "Project planning platform",
+      "status": "Concept / planning",
+      "stage": "concept",
+      "developmentStage": "Planning",
+      "role": "Project Founder",
+      "description": "A planned platform to help users plan and build software projects with AI assistance.",
+      "details": "Guides users from an idea to requirements, architecture, milestones and implementation steps. A narrow V1 needs validation.",
+      "stack": [
+        "AI assistance",
+        "Project planning",
+        "Web platform"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "",
+      "documentation": "",
+      "roadmap": [
+        "Define a narrow V1",
+        "Validate with users"
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "name": "NeuroStack AI API Platform",
+      "category": "AI developer infrastructure",
+      "status": "Concept / planning",
+      "stage": "concept",
+      "developmentStage": "Research",
+      "role": "Project Founder",
+      "description": "A planned developer-oriented AI API platform.",
+      "details": "An API platform concept. Pricing, reliability, provider routing and usage controls need validation.",
+      "stack": [
+        "AI APIs",
+        "Backend architecture"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "",
+      "documentation": "",
+      "roadmap": [
+        "Research provider options",
+        "Design API contract"
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "name": "Rethertack HomeGuard",
+      "category": "Home server & infrastructure",
+      "status": "Ongoing personal infrastructure project",
+      "stage": "building",
+      "developmentStage": "Development",
+      "role": "System Architect / Administrator",
+      "description": "A personal home-server environment for local services, private networking and infrastructure experiments.",
+      "details": "A personal Debian-based server project using CasaOS, Docker and Tailscale in the current rebuild context. It is not a public hosting product.",
+      "stack": [
+        "Debian 13",
+        "Docker",
+        "CasaOS",
+        "Tailscale",
+        "AdGuard Home",
+        "Ollama",
+        "Open WebUI"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "",
+      "documentation": "",
+      "roadmap": [
+        "Stabilize core services",
+        "Document backup and recovery",
+        "Review network security"
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "name": "Rethertack GameStation",
+      "category": "Gaming server experiment",
+      "status": "Planning / experimental",
+      "stage": "building",
+      "developmentStage": "Prototype",
+      "role": "Project Architect",
+      "description": "An experimental personal gaming setup for local TV play and remote browser-based access.",
+      "details": "A personal experiment using available server hardware for lightweight gaming and remote access. Hardware compatibility testing remains necessary.",
+      "stack": [
+        "Debian 13",
+        "Linux gaming",
+        "Remote access",
+        "HDMI"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "",
+      "documentation": "",
+      "roadmap": [
+        "Test hardware compatibility",
+        "Evaluate remote access"
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "name": "Trend Closet",
+      "category": "Fashion & e-commerce",
+      "status": "Business initiative / website development",
+      "stage": "building",
+      "developmentStage": "Development",
+      "role": "Business Owner / Project Lead",
+      "description": "A fashion and clothing business initiative with the tagline “Your Style, Your Statement.”",
+      "details": "A clothing business and digital storefront initiative focused on product presentation, brand identity and online commerce.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "",
+      "documentation": "",
+      "roadmap": [
+        "Complete storefront essentials",
+        "Verify product and checkout flows"
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "name": "PC Builder Platform",
+      "category": "Commerce & configuration",
+      "status": "Concept / planning",
+      "stage": "concept",
+      "developmentStage": "Planning",
+      "role": "Concept Developer",
+      "description": "A platform concept for PC component selection and configuration.",
+      "details": "Proposed component compatibility, pricing, inventory, orders, assembly, quality control and warranty workflows. It remains a concept.",
+      "stack": [
+        "Product configuration",
+        "Commerce workflows"
+      ],
+      "image": "",
+      "screenshots": [],
+      "demo": "",
+      "github": "",
+      "documentation": "",
+      "roadmap": [
+        "Validate supplier data",
+        "Prototype compatibility rules"
+      ],
+      "lastUpdated": "2026-12-20"
+    }
+  ],
+  "journey": [
+    {
+      "step": "01",
+      "title": "Explore",
+      "text": "Study systems, tools and real-world problems."
+    },
+    {
+      "step": "02",
+      "title": "Experiment",
+      "text": "Configure infrastructure and test ideas through personal projects."
+    },
+    {
+      "step": "03",
+      "title": "Build",
+      "text": "Turn validated learning into practical prototypes and products."
+    },
+    {
+      "step": "04",
+      "title": "Improve",
+      "text": "Learn from use, strengthen reliability and grow responsibly."
+    }
+  ],
+  "principles": [
+    "Understand the system before implementation",
+    "Build practical first versions",
+    "Prioritize execution over endless planning",
+    "Validate before scaling",
+    "Keep architecture maintainable",
+    "Treat security and reliability as core requirements"
+  ],
+  "strengths": [
+    "System-level thinking",
+    "Long-term vision",
+    "Architectural curiosity",
+    "Creative problem-solving",
+    "Business awareness",
+    "Willingness to learn"
+  ],
+  "growth": [
+    "Reduce simultaneous commitments",
+    "Avoid unnecessary overengineering",
+    "Ship products faster",
+    "Validate ideas earlier",
+    "Improve consistency",
+    "Measure outcomes"
+  ],
+  "goals": [
+    "Build useful AI-powered products",
+    "Establish scalable SaaS businesses",
+    "Grow Rethertack into a strong technology company",
+    "Develop reliable digital infrastructure",
+    "Serve international markets",
+    "Build professional global partnerships"
+  ],
+  "values": [
+    "Integrity",
+    "Discipline",
+    "Innovation",
+    "Execution",
+    "Accountability",
+    "Learning",
+    "Security",
+    "Reliability",
+    "Customer value",
+    "Long-term thinking"
+  ],
+  "statement": "I want to build systems that work together, solve meaningful problems and create long-term value."
+}

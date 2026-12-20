@@ -1,0 +1,19 @@
+{
+  "name": "MD Eyasin \u2014 Digital Identity",
+  "short_name": "MD Eyasin",
+  "description": "Official digital identity and portfolio of MD Eyasin.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090f1b",
+  "theme_color": "#090f1b",
+  "icons": [
+    {
+      "src": "media/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+:root {
+  color-scheme: dark;
+  --color-background: #080a0e;
+  --color-background-secondary: #0d1118;
+  --color-surface: #121821;
+  --color-surface-elevated: #18212d;
+  --color-border: rgba(210, 220, 232, 0.12);
+  --color-text: #f3f4f6;
+  --color-text-secondary: #a8b0bc;
+  --color-text-muted: #747f8d;
+  --color-gold: #d6b477;
+  --color-gold-light: #e9d3a5;
+  --color-gold-dark: #a9874f;
+  --color-silver: #c5ced8;
+  --color-ice: #a9cfe8;
+  --color-success: #72b99a;
+  --color-warning: #d7ad68;
+  --color-danger: #d87979;
+  --font-display: "Space Grotesk", "Manrope", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
