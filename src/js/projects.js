@@ -1,10 +1,14 @@
 import { $, $$, escapeHTML, safeURL } from "./utilities.js";
 
+let activeProjects = [];
+
 export function renderProjects(projects) {
   const grid = $("#project-grid");
   const count = $("#project-count");
+  const emptyState = $("#project-empty-state");
   if (!grid) return;
 
+  activeProjects = projects;
   grid.innerHTML = projects.map((project, index) => `
     <article class="project-card reveal" data-stage="${escapeHTML(project.stage)}" data-project-index="${index}">
       ${project.image ? `<img class="project-card-image" src="${escapeHTML(safeURL(project.image) || "")}" alt="${escapeHTML(project.name)} project" loading="lazy" width="640" height="360">` : ""}
@@ -22,25 +26,54 @@ export function renderProjects(projects) {
   `).join("");
 
   const filters = $("#project-filters");
-  filters?.addEventListener("click", event => {
-    const button = event.target.closest("[data-filter]");
-    if (!button) return;
-    $$(".filter-button", filters).forEach(item => item.classList.toggle("active", item === button));
-    const stage = button.dataset.filter;
-    let visible = 0;
-    $$(".project-card", grid).forEach(card => {
-      const show = stage === "all" || card.dataset.stage === stage;
-      card.hidden = !show;
-      if (show) visible += 1;
+  if (filters && !filters.dataset.bound) {
+    filters.dataset.bound = "true";
+    filters.addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      $$(".filter-button", filters).forEach(item => {
+        item.classList.toggle("active", item === button);
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+      const stage = button.dataset.filter;
+      let visible = 0;
+      $$(".project-card", grid).forEach(card => {
+        const show = stage === "all" || card.dataset.stage === stage;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (emptyState) {
+        emptyState.textContent = stage === "all"
+          ? "No projects are available yet."
+          : "No projects match this filter.";
+        emptyState.hidden = visible > 0;
+      }
+      if (count) count.textContent = `${visible} PROJECT${visible === 1 ? "" : "S"}`;
     });
-    if (count) count.textContent = `${visible} PROJECT${visible === 1 ? "" : "S"}`;
-  });
+  }
 
-  grid.addEventListener("click", event => {
-    const button = event.target.closest("[data-open-project]");
-    if (button) openProject(projects[Number(button.dataset.openProject)]);
-  });
-  if (count) count.textContent = `${projects.length} PROJECTS`;
+  if (!grid.dataset.bound) {
+    grid.dataset.bound = "true";
+    grid.addEventListener("click", event => {
+      const button = event.target.closest("[data-open-project]");
+      if (button) openProject(activeProjects[Number(button.dataset.openProject)]);
+    });
+  }
+  const dialog = $("#project-dialog");
+  if (dialog && !dialog.dataset.bound) {
+    dialog.dataset.bound = "true";
+    dialog.addEventListener("click", event => {
+      if (event.target.closest("[data-dialog-close]") || event.target === dialog) {
+        if (typeof dialog.close === "function") dialog.close();
+        else dialog.removeAttribute("open");
+      }
+    });
+  }
+  if (count) count.textContent = `${projects.length} PROJECT${projects.length === 1 ? "" : "S"}`;
+  if (emptyState) {
+    emptyState.textContent = "No projects are available yet.";
+    emptyState.hidden = projects.length > 0;
+  }
   window.IdentityMotion?.refresh(grid);
 }
 
@@ -57,9 +90,9 @@ function openProject(project) {
   ].filter(([, url]) => safeURL(url));
 
   content.innerHTML = `
-    <button class="dialog-close" id="dialog-close" aria-label="Close project details">×</button>
+    <button class="dialog-close" type="button" data-dialog-close aria-label="Close project details">×</button>
     <p class="dialog-kicker">${escapeHTML(project.category)}</p>
-    <h2>${escapeHTML(project.name)}</h2>
+    <h2 id="project-dialog-title">${escapeHTML(project.name)}</h2>
     <p>${escapeHTML(project.details || project.description)}</p>
     <div class="dialog-meta">
       <span>${escapeHTML(project.status)}</span>
@@ -76,8 +109,4 @@ function openProject(project) {
 
   if (typeof dialog.showModal === "function") dialog.showModal();
   else dialog.setAttribute("open", "");
-  $("#dialog-close")?.addEventListener("click", () => dialog.close(), { once: true });
-  dialog.addEventListener("click", event => {
-    if (event.target === dialog) dialog.close();
-  }, { once: true });
 }

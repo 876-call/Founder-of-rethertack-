@@ -10,12 +10,16 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="MD Eyasin — Digital Identity">
   <meta property="og:description" content="AI systems, software architecture, SaaS experiments and technology ventures.">
-  <meta property="og:url" content="https://rethertack.github.io/Identity/">
-  <meta property="og:image" content="https://rethertack.github.io/Identity/media/images/md-eyasin-profile.png">
-  <meta name="twitter:image" content="https://rethertack.github.io/Identity/media/images/md-eyasin-profile.png">
+  <meta property="og:url" content="https://876-call.github.io/Founder-of-rethertack/">
+  <meta property="og:image" content="https://876-call.github.io/Founder-of-rethertack/media/images/md-eyasin-profile.webp">
+  <meta property="og:image:alt" content="MD Eyasin — digital identity profile">
+  <meta property="og:site_name" content="MD Eyasin — Digital Identity">
+  <meta name="twitter:title" content="MD Eyasin — Digital Identity">
+  <meta name="twitter:description" content="AI systems, software architecture, SaaS experiments and technology ventures.">
+  <meta name="twitter:image" content="https://876-call.github.io/Founder-of-rethertack/media/images/md-eyasin-profile.webp">
   <meta name="twitter:card" content="summary_large_image">
   <title>MD Eyasin — Digital Identity</title>
-  <link rel="canonical" href="https://rethertack.github.io/Identity/">
+  <link rel="canonical" href="https://876-call.github.io/Founder-of-rethertack/">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="media/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,7 +114,7 @@
     <section class="showcase-section section-wrap" id="showcase">
       <div class="showcase-shell reveal">
         <div class="showcase-head"><div><p class="eyebrow">INTERACTIVE OBJECT STUDY / 001</p><h2>Technology, in <span class="gradient-text">three dimensions.</span></h2></div><p>Explore lightweight 3D-style hardware studies. Drag to rotate, use the controls to switch objects, and scroll through the section for motion-linked depth.</p></div>
-        <div class="showcase-stage" id="showcase-stage" aria-label="Interactive 3D-style object viewer">
+        <div class="showcase-stage" id="showcase-stage" role="group" tabindex="0" aria-label="Interactive 3D-style object viewer. Use arrow keys or drag to rotate.">
           <div class="stage-ring"></div>
           <div class="showcase-object" id="showcase-object" role="img" aria-label="Interactive laptop illustration">
             <div class="laptop" id="laptop-object"><div class="laptop-screen"></div><div class="laptop-base"></div></div>
@@ -147,8 +151,9 @@
     <section class="content-section projects-section" id="projects">
       <div class="section-wrap">
         <div class="section-heading reveal"><div><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects &amp; <span class="gradient-text">ventures.</span></h2></div><p class="section-intro">A transparent view of active initiatives, experiments and concepts. Select any project to see its context.</p></div>
-        <div class="project-toolbar reveal"><div class="filter-list" id="project-filters"><button class="filter-button active" data-filter="all">All work</button><button class="filter-button" data-filter="active">Active</button><button class="filter-button" data-filter="building">In progress</button><button class="filter-button" data-filter="concept">Concepts</button></div><span id="project-count" class="project-count"></span></div>
+        <div class="project-toolbar reveal"><div class="filter-list" id="project-filters"><button class="filter-button active" data-filter="all" aria-pressed="true">All work</button><button class="filter-button" data-filter="active" aria-pressed="false">Active</button><button class="filter-button" data-filter="building" aria-pressed="false">In progress</button><button class="filter-button" data-filter="concept" aria-pressed="false">Concepts</button></div><span id="project-count" class="project-count" aria-live="polite"></span></div>
         <div class="project-grid" id="project-grid"></div>
+        <p id="project-empty-state" class="project-empty-state" role="status" hidden></p>
       </div>
     </section>
 
@@ -192,7 +197,7 @@
       <div class="goal-banner reveal"><div><p class="eyebrow">THE LONG VIEW</p><h2>Build useful things.<br><span class="gradient-text">Make them matter.</span></h2></div><div class="goal-content"><p>My long-term direction is to become a disciplined technology entrepreneur, build reliable products and grow Rethertack through real value.</p><ul id="goals-list"></ul></div></div>
     </section>
 
-    <section class="contact-section" id="contact"><div class="section-wrap contact-inner reveal"><div><p class="eyebrow">07 / START A CONVERSATION</p><h2>Have a good idea?<br><span class="gradient-text">Let’s talk.</span></h2><p>Open to thoughtful collaboration, software and AI projects, business partnerships and international opportunities.</p></div><div class="contact-actions"><a id="email-link" class="button button-primary" href="mailto:mdeyasin855927@gmail.com">Email me <span>↗</span></a><a id="whatsapp-link" class="button button-outline" href="https://wa.me/8801979767578" target="_blank" rel="noopener">WhatsApp <span>↗</span></a><p id="contact-details"></p></div></div></section>
+    <section class="contact-section" id="contact"><div class="section-wrap contact-inner reveal"><div><p class="eyebrow">07 / START A CONVERSATION</p><h2>Have a good idea?<br><span class="gradient-text">Let’s talk.</span></h2><p>Open to thoughtful collaboration, software and AI projects, business partnerships and international opportunities.</p></div><div class="contact-actions"><a id="email-link" class="button button-primary" href="mailto:mdeyasin855927@gmail.com">Email me <span>↗</span></a><a id="whatsapp-link" class="button button-outline" href="https://wa.me/8801979767578" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a><p id="contact-details"></p></div></div></section>
 
     <section class="content-section section-wrap proposal-section" id="proposal">
       <div class="section-heading reveal"><div><p class="eyebrow">08 / COLLABORATION DESK</p><h2>Send a <span class="gradient-text">proposal.</span></h2></div><p class="section-intro">Share the essentials. Your proposal is formatted locally in your browser; nothing is uploaded automatically.</p></div>
@@ -232,6 +237,8 @@
           <p id="auth-description">Google authentication records your approved profile details and enables update participation.</p>
           <button class="button button-primary" id="google-signin" type="button">Continue with Google</button>
           <button class="button button-outline" id="google-signout" type="button" hidden>Sign out</button>
+          <label class="email-consent"><input id="update-email-consent" type="checkbox" disabled> Email me public website updates</label>
+          <small class="email-consent-note">Consent is optional. You can change this while signed in.</small>
           <div class="login-result" id="login-result" aria-live="polite">Authentication setup status: awaiting Firebase configuration.</div>
         </aside>
         <div class="admin-panel reveal" id="admin-panel">
@@ -252,7 +259,7 @@
 
   <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-symbol">R<span>.</span></span><span class="brand-copy"><strong>RETHERTACK / MD EYASIN</strong><small>DIGITAL IDENTITY</small></span></a><p>Independent technology builder · Gazipur, Bangladesh</p><div class="footer-links"><a href="#top">Back to top ↑</a><span>© <span id="year"></span> MD Eyasin</span></div></div></footer>
 
-  <dialog class="project-dialog" id="project-dialog"><button class="dialog-close" id="dialog-close" aria-label="Close details">×</button><div id="dialog-content"></div></dialog>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title"><div id="dialog-content"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="src/js/app.js"></script>

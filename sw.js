@@ -1,4 +1,4 @@
-const CACHE_NAME = "md-eyasin-identity-v6-dark";
+const CACHE_NAME = "md-eyasin-identity-v7-dark";
 const BASE = new URL("./", self.location);
 const CORE = [
   "", "index.html", "profile.json", "manifest.webmanifest", "404.html",
@@ -10,7 +10,7 @@ const CORE = [
   "src/js/proposal.js", "src/js/showcase.js", "src/js/animations.js",
   "src/js/performance.js",
   "media/images/favicon.svg", "media/images/profile.svg",
-  "media/images/md-eyasin-profile.png"
+  "media/images/md-eyasin-profile.webp"
 ];
 const localURL = path => new URL(path, BASE).href;
 

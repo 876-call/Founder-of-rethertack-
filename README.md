@@ -14,10 +14,9 @@ Premium dark-only digital identity and Rethertack technology ecosystem website f
 
 ```text
 .github/workflows/
-media/
+media/images/
 src/css/
 src/js/
-src/assets/
 functions/
 index.html
 profile.json
@@ -53,7 +52,7 @@ The repository does not contain private credentials. Add the public Firebase web
 1. Create a Firebase project.
 2. Enable Google Authentication.
 3. Create a Firestore database.
-4. Add production and localhost domains as authorized domains.
+4. Add `876-call.github.io` and `localhost` as authorized domains.
 5. Deploy `firestore.rules`.
 6. Configure Firebase secrets:
 
@@ -68,11 +67,11 @@ Use a Gmail App Password for `GMAIL_APP_PASSWORD`; never commit the password.
 ## Validation
 
 ```bash
-python scripts/validate-profile.py
+python3 scripts/validate-profile.py
 ```
 
 The validation command must print `PASS:` before deployment.
 
 ## Deployment
 
-The included GitHub Actions workflow deploys the repository root to GitHub Pages. Configure Pages to use **GitHub Actions**. The production URL is `https://rethertack.github.io/Identity/`.
+The included GitHub Actions workflow builds and deploys the `dist` artifact to GitHub Pages. Configure Pages to use **GitHub Actions** before running the workflow; it no longer enables Pages automatically. The intended production URL is `https://876-call.github.io/Founder-of-rethertack/`, but confirm that it maps to the repository whose name currently ends in a hyphen.

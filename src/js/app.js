@@ -26,7 +26,7 @@ function renderProfile(profile) {
 
   const avatar = $("#hero-avatar");
   if (avatar) {
-    avatar.src = safeURL(identity.avatar) || "media/images/md-eyasin-profile.png";
+    avatar.src = safeURL(identity.avatar) || "media/images/md-eyasin-profile.webp";
     avatar.alt = `Portrait of ${identity.name || "MD Eyasin"}`;
   }
 
@@ -79,6 +79,12 @@ function renderProfile(profile) {
   renderProjects(profile.projects || []);
   initProposal(contact);
   initVCard(identity, contact);
+  const whatsappLink = $("#whatsapp-link");
+  const whatsappNumber = String(contact.whatsapp || "").replace(/\D/g, "");
+  if (whatsappLink) {
+    if (whatsappNumber) whatsappLink.href = `https://wa.me/${whatsappNumber}`;
+    else whatsappLink.hidden = true;
+  }
   setText("#year", new Date().getFullYear());
   initShowcase(profile);
   window.IdentityMotion?.refresh();
@@ -115,7 +121,7 @@ function initVCard(identity, contact) {
       `EMAIL:${contact.email || ""}`,
       `TEL;TYPE=CELL:${contact.phone || ""}`,
       `ADR;TYPE=WORK:;;;${contact.location || ""};;;`,
-      `URL:${identity.website || "https://rethertack.github.io/Identity/"}`,
+      `URL:${identity.website || "https://876-call.github.io/Founder-of-rethertack/"}`,
       "END:VCARD",
       ""
     ].join("\r\n");
@@ -153,21 +159,65 @@ async function initFirebase() {
     provider.setCustomParameters({ prompt: "select_account" });
     firebase = { auth, firestore, authModule, firestoreModule };
 
-    $("#google-signin")?.addEventListener("click", async () => {
+    const signInButton = $("#google-signin");
+    signInButton?.addEventListener("click", async () => {
+      signInButton.disabled = true;
       try {
         await authModule.signInWithPopup(auth, provider);
       } catch (error) {
         setText("#login-result", `Sign-in could not complete: ${error.message}`);
+      } finally {
+        signInButton.disabled = false;
       }
     });
 
-    $("#google-signout")?.addEventListener("click", () => authModule.signOut(auth));
+    $("#google-signout")?.addEventListener("click", async () => {
+      try {
+        await authModule.signOut(auth);
+      } catch (error) {
+        setText("#login-result", `Sign-out could not complete: ${error.message}`);
+      }
+    });
+
+    const consentCheckbox = $("#update-email-consent");
+    if (consentCheckbox && !consentCheckbox.dataset.bound) {
+      consentCheckbox.dataset.bound = "true";
+      consentCheckbox.addEventListener("change", async () => {
+        const currentUser = auth.currentUser;
+        if (!currentUser) {
+          consentCheckbox.checked = false;
+          consentCheckbox.disabled = true;
+          return;
+        }
+
+        const selected = consentCheckbox.checked;
+        consentCheckbox.disabled = true;
+        try {
+          const userReference = firestoreModule.doc(firestore, "users", currentUser.uid);
+          await firestoreModule.setDoc(userReference, {
+            updateEmailsEnabled: selected
+          }, { merge: true });
+          setText("#login-result", selected
+            ? "Public update emails enabled."
+            : "Public update emails disabled.");
+        } catch (error) {
+          consentCheckbox.checked = !selected;
+          setText("#login-result", `Email preference could not be saved: ${error.message}`);
+        } finally {
+          consentCheckbox.disabled = auth.currentUser?.uid !== currentUser.uid;
+        }
+      });
+    }
 
     authModule.onAuthStateChanged(auth, async user => {
       const signedIn = Boolean(user);
       $("#google-signin").hidden = signedIn;
       $("#google-signout").hidden = !signedIn;
       if (!signedIn) {
+        if (consentCheckbox) {
+          consentCheckbox.checked = false;
+          consentCheckbox.disabled = true;
+        }
         $("#admin-panel")?.classList.remove("is-active");
         setText("#auth-title", "Sign in to follow updates");
         setText("#login-result", "Signed out.");
@@ -175,22 +225,46 @@ async function initFirebase() {
       }
 
       try {
-        await firestoreModule.setDoc(firestoreModule.doc(firestore, "users", user.uid), {
+        if (consentCheckbox) {
+          consentCheckbox.checked = false;
+          consentCheckbox.disabled = true;
+        }
+        const userReference = firestoreModule.doc(firestore, "users", user.uid);
+        let updateEmailsEnabled = false;
+        const existing = await firestoreModule.getDoc(userReference);
+        if (existing.exists()) {
+          const existingConsent = existing.data().updateEmailsEnabled;
+          if (typeof existingConsent === "boolean") {
+            updateEmailsEnabled = existingConsent;
+          }
+        }
+        if (auth.currentUser?.uid !== user.uid) return;
+        if (consentCheckbox) consentCheckbox.checked = updateEmailsEnabled;
+        await firestoreModule.setDoc(userReference, {
           uid: user.uid,
           name: user.displayName || "",
           email: user.email || "",
           photoURL: user.photoURL || "",
           provider: "google",
+          updateEmailsEnabled,
           lastLoginAt: firestoreModule.serverTimestamp()
         }, { merge: true });
+        if (auth.currentUser?.uid !== user.uid) return;
+        if (consentCheckbox) consentCheckbox.disabled = false;
         setText("#auth-title", `Welcome, ${user.displayName || "visitor"}`);
         setText("#login-result", `Signed in as ${user.email || "Google account"}.`);
       } catch (error) {
         setText("#login-result", `Account record could not be saved: ${error.message}`);
+        if (auth.currentUser?.uid !== user.uid) return;
       }
 
-      const owner = user.email?.toLowerCase() === APP_CONFIG.ownerEmail.toLowerCase();
-      $("#admin-panel")?.classList.toggle("is-active", owner);
+      const googleProvider = user.providerData?.some(provider => provider.providerId === "google.com");
+      const owner = googleProvider
+        && user.emailVerified
+        && user.email?.toLowerCase() === APP_CONFIG.ownerEmail.toLowerCase();
+      if (auth.currentUser?.uid === user.uid) {
+        $("#admin-panel")?.classList.toggle("is-active", owner);
+      }
     });
 
     initAnnouncementStream(firestore, firestoreModule);
@@ -211,12 +285,24 @@ function initAnnouncementStream(firestore, firestoreModule) {
   );
 
   firestoreModule.onSnapshot(reference, snapshot => {
-    if (snapshot.empty) return;
+    if (snapshot.empty) {
+      announcement.hidden = true;
+      announcement.classList.remove("is-active");
+      setText("#announcement-copy", "");
+      return;
+    }
     const update = snapshot.docs[0].data();
+    setText(".announcement-label", "New update");
     setText("#announcement-copy", `${update.title || "New update"} — ${update.message || ""}`);
     announcement.hidden = false;
     announcement.classList.add("is-active");
-  }, error => console.warn("Announcement stream unavailable:", error.message));
+  }, error => {
+    console.warn("Announcement stream unavailable:", error.message);
+    setText(".announcement-label", "Update status");
+    setText("#announcement-copy", "Website updates are temporarily unavailable.");
+    announcement.hidden = false;
+    announcement.classList.add("is-active");
+  });
 
   $("#announcement-close")?.addEventListener("click", () => {
     announcement.classList.remove("is-active");
@@ -226,7 +312,6 @@ function initAnnouncementStream(firestore, firestoreModule) {
 
 function initAdminForm(firestore, firestoreModule) {
   $("#announcement-form")?.addEventListener("submit", async event => {
-    event.preventEvent?.();
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
@@ -254,9 +339,7 @@ async function init() {
   });
 
   const emailLink = $("#email-link");
-  const whatsappLink = $("#whatsapp-link");
   if (emailLink) emailLink.href = `mailto:${APP_CONFIG.ownerEmail}`;
-  if (whatsappLink) whatsappLink.href = "https://wa.me/8801979767578";
 
   try {
     const profile = await loadProfile();

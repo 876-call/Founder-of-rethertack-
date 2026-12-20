@@ -2,31 +2,34 @@
 
 ## Executed checks
 
-- `python scripts/validate-profile.py`
-  - Passed: 12 projects, 14 social identities and required files found.
+- `python3 scripts/validate-profile.py`
+  - Passed profile sections, project stages, assets, HTTPS URLs, unique HTML IDs,
+    one proposal form, local references, JavaScript syntax, and Firebase rules config.
+- `python3 scripts/build-site.py`
+  - Passed clean public `dist` artifact creation.
 - JavaScript syntax checks
-  - Passed for `src/js/app.js`, `src/js/projects.js`, `src/js/data-loader.js`, and `functions/index.js`.
-- Local HTTP preview
-  - Verified the page title and profile rendering.
-- Mobile browser validation at 375px
-  - Verified project cards, project filtering and 375px horizontal-overflow fix.
-- Mobile drawer
-  - Verified open/close state and Escape-key behavior.
-- Proposal workflow
-  - Verified required fields, preview text, copy availability and Gmail/WhatsApp draft activation.
-- GitHub
-  - Code pushed to `main`.
-  - GitHub Actions runs were created.
-  - Static deployment workflow failure was identified: GitHub Pages source is not enabled.
+  - All `src/js/*.js` files and `functions/index.js` passed `node --check`.
+- `npm --prefix functions audit --omit=dev --audit-level=moderate`
+  - Passed with 0 vulnerabilities.
+- Firestore Rules validation
+  - NOT TESTED: Java is unavailable; the Firestore emulator was not installed or
+    started. Rules were not deployed.
+- Project-subpath HTTP smoke test
+  - All 32 files in the built artifact returned HTTP 200 through a local server
+    mounted at `/Founder-of-rethertack/`; this is not a browser test.
+- Git
+  - `git diff --check` passed.
+  - The initial worktree contained 5,721 staged deletions under
+    `functions/node_modules`; these were pre-existing and preserved. No staged
+    dependency deletions outside that directory were found.
 
-## Not executed or blocked
+## Not executed or unverified
 
-- Firebase Google login: public Firebase config is present, but Firebase CLI authentication and deployment credentials are unavailable.
-- Firestore rules deployment: blocked until Firebase CLI authentication is completed.
-- Gmail secrets: `GMAIL_ADDRESS` and `GMAIL_APP_PASSWORD` were not requested or stored in the repository.
-- Cloud Functions deployment: blocked until Firebase CLI authentication and Gmail secrets are available.
-- Real owner and visitor login: requires deployed Firebase Auth and Firestore.
-- Gmail login/update notifications: requires deployed Functions and Gmail secrets.
-- Production Pages deployment: blocked until GitHub Pages is enabled with GitHub Actions in repository Settings.
-- Full 320px–1920px visual audit: not executed.
-- Real Lighthouse/Web Vitals audit: not executed.
+- Real graphical browser and mobile interaction tests.
+- Firebase Google sign-in and sign-out.
+- Real owner and visitor Firestore writes.
+- Firebase emulator read/write tests.
+- Deployed Functions, Gmail delivery, and secret access.
+- Production GitHub Pages deployment.
+- GitHub Actions run status and repository Pages settings.
+- Lighthouse and Web Vitals.
