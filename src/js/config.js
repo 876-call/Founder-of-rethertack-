@@ -1,5 +1,5 @@
 export const APP_CONFIG = Object.freeze({
-  basePath: "/Identity/",
+  basePath: "/Founder-of-rethertack/",
   ownerEmail: "mdeyasin855927@gmail.com",
   firebase: {
     apiKey: "AIzaSyDHRMV-XjUYqhYevathRM5W1HGfs__UDXw",

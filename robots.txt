@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://rethertack.github.io/Identity/sitemap.xml
+Sitemap: https://876-call.github.io/Founder-of-rethertack/sitemap.xml

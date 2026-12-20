@@ -6,23 +6,70 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isOwner() {
+    function googleSignedIn() {
       return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == "google.com";
+    }
+
+    function isOwner() {
+      return googleSignedIn()
         && request.auth.token.email == "mdeyasin855927@gmail.com";
     }
 
+    function validUserData() {
+      return request.resource.data.keys().hasOnly([
+          "uid", "name", "email", "photoURL", "provider",
+          "lastLoginAt", "updateEmailsEnabled"
+        ])
+        && request.resource.data.uid is string
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email is string
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.email.size() <= 320
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.photoURL is string
+        && request.resource.data.photoURL.size() <= 1000
+        && request.resource.data.provider == "google"
+        && request.resource.data.updateEmailsEnabled is bool
+        && (!request.resource.data.keys().hasAny(["lastLoginAt"])
+          || request.resource.data.lastLoginAt is timestamp);
+    }
+
+    function validAnnouncement() {
+      return request.resource.data.keys().hasOnly([
+          "title", "message", "kind", "priority",
+          "publishedBy", "publishedAt"
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 3
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.kind is string
+        && request.resource.data.kind in [
+          "announcement", "project", "research", "company"
+        ]
+        && request.resource.data.priority is string
+        && request.resource.data.priority in ["normal", "important"]
+        && request.resource.data.publishedBy == request.auth.token.email
+        && request.resource.data.publishedAt is timestamp;
+    }
+
     match /users/{uid} {
-      allow read: if isOwner() || (signedIn() && request.auth.uid == uid);
-      allow create, update: if signedIn()
+      allow read: if isOwner() || (googleSignedIn() && request.auth.uid == uid);
+      allow create, update: if googleSignedIn()
         && request.auth.uid == uid
-        && request.resource.data.uid == uid
-        && request.resource.data.email is string;
+        && validUserData();
       allow delete: if isOwner();
     }
 
     match /announcements/{announcementId} {
       allow read: if true;
-      allow create, update, delete: if isOwner();
+      allow create, update: if isOwner() && validAnnouncement();
+      allow delete: if isOwner();
     }
 
     match /identity_updates/{documentId} {

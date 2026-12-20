@@ -1,0 +1,147 @@
+STEP 01 AND STEP 02 COMMAND LOG
+Repository: /home/mini-server/projects/Founder-of-rethertack
+Branch: feature/autonomous-completion-20261220T135003Z
+Remote: https://github.com/876-call/Founder-of-rethertack-.git
+
+This log records the important commands and their actual results. The full
+collector output, including the complete verbose Git status, is in
+REPORTS/LATEST-COMMAND-REPORT.txt. No environment secret values were requested
+or printed.
+
+INITIAL GIT AND REPOSITORY INSPECTION
+Commands:
+  git status --short
+  git diff --stat
+  git diff --cached --stat
+  git diff --check
+  git branch --show-current
+  git remote -v
+Result:
+  Branch: feature/autonomous-completion-20261220T135003Z
+  origin fetch/push: https://github.com/876-call/Founder-of-rethertack-.git
+  Initial index contained 5,721 staged deletions, all in functions/node_modules.
+  Initial status also had 13 other modified tracked paths and four untracked
+  paths (.gitignore, REPORTS/, scripts/build-site.py,
+  scripts/collect-report.sh). No staged additions/modifications.
+  git diff --check exited 0 with no output.
+
+TRACKED FILE / IGNORE / DEPENDENCY INSPECTION
+Commands:
+  git ls-files | grep -E '(^|/)node_modules/' | wc -l
+  git ls-files | grep -E '(^|/)(__pycache__|\.pytest_cache|\.mypy_cache)(/|$)|\.py[co]$'
+  git ls-files | grep -Ei '(^|/)(\.env([^/]*$)?|.*(secret|credential|private.?key).*)$|\.pem$|\.p12$|\.key$'
+  find functions/node_modules -type f | wc -l
+  git check-ignore -v scripts/__pycache__ scripts/__pycache__/validate-profile.cpython-*.pyc
+Results:
+  Tracked node_modules files: 0 (staged removals remain in the cached diff).
+  Tracked Python cache files: none.
+  Tracked credential-named/environment/key files: none.
+  functions/node_modules physical file count: 5,373.
+  Python cache paths are ignored by .gitignore rules __pycache__/ and *.py[cod].
+
+FIRESTORE AND SOURCE INSPECTION
+Inspected:
+  .gitignore
+  functions/package.json
+  functions/package-lock.json (lockfileVersion 3; root dependencies match manifest)
+  firestore.rules
+  src/js/app.js
+  src/js/config.js
+  index.html announcement and consent forms
+  functions/index.js
+  firebase.json
+  scripts/validate-profile.py
+  scripts/collect-report.sh
+  prior REPORTS implementation/test/security/manual-step reports
+Search:
+  rg -n 'identity_updates|collection\(|setDoc\(|addDoc\(|getDoc\(|onSnapshot\(' \
+    . --glob '!**/node_modules/**'
+Result:
+  Client Firestore reads/writes: users/{uid} and public announcements.
+  No identity_updates application/function read or write was found.
+  Functions use Admin SDK for users, loginNotifications, and emailNotifications;
+  those operations bypass client Firestore Rules.
+
+IMPLEMENTATION
+Changed firestore.rules:
+  Added request.resource.data.email == request.auth.token.email.
+  Split announcement create/update validation from owner-only delete.
+  Delete does not call validAnnouncement() or access request.resource.
+
+VALIDATION COMMANDS AND ACTUAL OUTPUT
+Command:
+  python3 scripts/validate-profile.py
+Output:
+  PASS: 12 projects, 14 social identities, required files present.
+
+Command:
+  set -e; for file in src/js/*.js; do node --check "$file"; done
+  node --check functions/index.js
+Output:
+  PASS: syntax checked 10 browser JavaScript files
+  PASS: functions/index.js syntax
+
+First audit attempt:
+  npm audit --omit=dev --audit-level=moderate
+Working directory: repository root
+Output:
+  npm error code ENOLOCK
+  npm error audit This command requires an existing lockfile.
+  npm error audit Try creating one first with: npm i --package-lock-only
+Reason: root has no lockfile. No package file was created.
+
+Corrected audit and install-plan check:
+  cd functions
+  npm audit --omit=dev --audit-level=moderate
+  npm ci --dry-run --ignore-scripts --no-audit --no-fund --omit=dev
+Output:
+  found 0 vulnerabilities
+  npm ci dry-run: up to date in 533ms
+  functions/node_modules file count before=5373 after=5373
+  Dry-run emitted EBADENGINE warnings: @firebase/component,
+  @firebase/database, @firebase/database-compat, and @firebase/util require
+  Node >=24.12.0; current Node is v22.24.0 and Functions declares Node 22.
+
+Command:
+  git diff --check
+  git diff --cached --check
+Output:
+  Both exited 0 with no output.
+
+Firestore validator availability:
+  firebase --version
+  command -v java
+  firebase --help | grep -i -E 'firestore|rules|emulator' | head -20
+Output:
+  Firebase CLI 16.0.1; Java unavailable.
+Result:
+  Emulator validation was not run; no emulator was downloaded and no deployment
+  was attempted.
+
+REQUIRED REPORT COLLECTOR
+Command:
+  ./scripts/collect-report.sh
+Output:
+  REPORT CREATED: REPORTS/LATEST-COMMAND-REPORT.txt
+  5819 402144 REPORTS/LATEST-COMMAND-REPORT.txt
+Collector result:
+  Profile validation passed; Python compilation completed; dependency listing
+  showed firebase-admin@14.7.0, firebase-functions@7.4.1, nodemailer@10.6.8;
+  Functions and all 10 frontend syntax checks completed. No npm error, traceback,
+  or FAIL marker was present in the generated report.
+
+FINAL STATE CHECK
+Commands:
+  git diff --check
+  git diff --cached --check
+  git diff --cached --name-status | awk '$1=="D" && $2 ~ /(^|\/)node_modules\// {n++} END{print n+0}'
+  git status --short
+  git branch --show-current
+  git remote -v
+  find functions/node_modules -type f | wc -l
+Results:
+  Both diff checks exited 0.
+  Staged node_modules deletions: 5,721 (unchanged).
+  Current branch and remote remain the requested values.
+  functions/node_modules remains at 5,373 physical files.
+  No commit, push, merge, deployment, branch change, or remote change occurred.
